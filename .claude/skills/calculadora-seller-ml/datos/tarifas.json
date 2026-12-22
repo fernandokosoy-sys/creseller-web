@@ -27,6 +27,10 @@
       {
         "nombre": "Almacenamiento en Full (ayuda 24253)",
         "fecha": "2026-11-05"
+      },
+      {
+        "nombre": "Costos de vender y de envío en Mercado Libre (Central de vendedores y ayuda: Full, Flex, Turbo, colecta)",
+        "fecha": "2026-12-22"
       }
     ]
   },
@@ -214,7 +218,8 @@
         106390,
         123290
       ]
-    ]
+    ],
+    "nota_reputaciones": "Amarilla: 20 % de descuento por debajo de $33.000 y 40 % desde $33.000. Naranja o roja: sin descuento; desde $33.000 paga la tarifa base de $50.000 o más, también entre $33.000 y $49.999 (es decir, $13.580 hasta 0,3 kg). Usados o prueba gratis: tarifa base de $50.000 o más. Entre $16.000 y $33.000, en productos alcanzados, el envío gratis de Full y Mercado Envíos lo paga Mercado Libre. Si las medidas o el peso reales difieren de lo declarado, Mercado Libre recalcula el envío."
   },
   "costo_fijo": {
     "nota": "Costo por unidad vendida, solo en publicaciones de menos de $33.000. En Envíos Full, correo, colecta y puntos de despacho depende del precio y del peso (el mayor entre físico y volumétrico). Cada fila: [tope de peso en kg (null = más de 180 kg), hasta $14.999, de $15.000 a $23.999, de $24.000 a $32.999]. En Flex depende solo del precio. Kits: un solo costo por kit.",
@@ -436,7 +441,55 @@
     "ejemplos_ayuda_2026_12_22": {
       "Colchones y Sommiers": 14.0
     },
-    "nota_precio_alto": "En algunas categorías, desde el 17/12/2026 las publicaciones con precio superior a $2.500.000 pagan un cargo menor (por ejemplo, Colchones y Sommiers pasa de 14,00 % a 11,90 %)."
+    "nota_precio_alto": "En algunas categorías, desde el 17/12/2026 las publicaciones con precio superior a $2.500.000 pagan un cargo menor (por ejemplo, Colchones y Sommiers pasa de 14,00 % a 11,90 %).",
+    "rebaja_precio_mayor_2500000_desde_2026_12_17": {
+      "Equipamiento de Industria": [
+        15.0,
+        12.7
+      ],
+      "Cámaras, Drones y accesorios": [
+        15.5,
+        13.1
+      ],
+      "Ciclismo": [
+        13.5,
+        11.4
+      ],
+      "Aires Acondicionados": [
+        12.3,
+        10.4
+      ],
+      "Jardín y Aire Libre": [
+        14.0,
+        11.9
+      ],
+      "Freezers y Refrigeración": [
+        14.15,
+        12.0
+      ],
+      "Deportes de Interior": [
+        16.0,
+        13.6
+      ],
+      "Instrumentos Musicales": [
+        15.5,
+        13.1
+      ],
+      "Accesorios para vehículos": [
+        14.0,
+        11.9
+      ],
+      "Colchones y Sommiers": [
+        14.0,
+        11.9
+      ],
+      "Lavarropas y Secarropas": [
+        14.15,
+        12.0
+      ]
+    },
+    "rebaja_nota": "Pares [cargo antes, cargo desde el 17/12/2026] para publicaciones con precio superior a $2.500.000.",
+    "contradiccion": "La ayuda muestra 10,40 % como mínimo arriba y 11,62 % en las tablas de cuotas de la misma página. Precio mínimo de publicación: $1.000; consumo masivo, $3.500. Prueba gratis: 60 días, sin cuotas, stock 1, hasta 10 publicaciones; hasta 5 ventas anuales en nuevos y 20 en usados; excluye MercadoLíder."
   },
   "full": {
     "nota": "Almacenamiento: por unidad y por día, con IVA. Se factura aparte de la venta. Desde los 4 meses en el depósito hay cargos por stock antiguo (no incluidos). La colecta a Full por unidad la carga el seller.",
@@ -446,7 +499,50 @@
       "gra": 20,
       "ext": 65
     },
-    "meses_stock_antiguo": 4
+    "meses_stock_antiguo": 4,
+    "otros_costos": {
+      "retiro": {
+        "peq": 595,
+        "med": 910,
+        "gra": 3500,
+        "ext": 4050,
+        "nota": "Retiros de menos de 5 unidades: mínimo $16.200. Las unidades no aptas para la venta salen sin costo."
+      },
+      "descarte": {
+        "peq": 175,
+        "med": 230,
+        "gra": 875,
+        "ext": 1015
+      },
+      "exceso_de_espacio_dia": {
+        "peq": 9.5,
+        "med": 9.5,
+        "gra": 127.5,
+        "ext": 127.5
+      },
+      "incumplimientos": "Faltar o cancelar con menos de 1 día hábil: $1.470 por unidad (una falta bonificada por trimestre). Diferencias de stock: $710 por unidad, con 5 % de tolerancia.",
+      "stock_antiguo_por_unidad_y_mes": {
+        "4_a_6_meses": {
+          "peq": 350,
+          "med": 470,
+          "gra": 1355,
+          "ext": 4680
+        },
+        "6_a_12_meses": {
+          "peq": 3250,
+          "med": 4485,
+          "gra": 18280,
+          "ext": 47840
+        },
+        "mas_de_12_meses": {
+          "peq": 7900,
+          "med": 10930,
+          "gra": 39365,
+          "ext": 92400
+        }
+      },
+      "nota": "Supermercado almacena gratis. Los tamaños de Full tienen medidas contradictorias entre páginas: confirmar."
+    }
   },
   "limites": {
     "nota": "Máximos permitidos por logística. Colecta, centros de envío y Full: 30 kg de peso físico, 260 cm de suma de lados. Peso volumétrico hasta 86 kg en Colecta y centros de envío. Lado más largo: 150 cm en Colecta; 120 cm en centros de envío y Full. Flex no tiene estos límites en esa tabla.",
@@ -556,6 +652,51 @@
     "Cómo se factura el IVA de los cargos (incluido o aparte): se asumió incluido (confirmado por el usuario).",
     "Impuestos por provincia: percepciones y retenciones de Ingresos Brutos, 'falta de alta' (por ejemplo 1,5 %), SIRTAC: ver el curso 'Qué saber sobre impuestos vendiendo en Mercado Libre'.",
     "Full Súper: condiciones y cómo se factura.",
-    "Cargo por vender por categoría: tomar de la ayuda de cada categoría o del detalle de una venta."
-  ]
+    "Cargo por vender por categoría: tomar de la ayuda de cada categoría o del detalle de una venta.",
+    "Confirmar contra una factura real si los cargos publicados incluyen IVA.",
+    "Costo de una devolución y quién paga ese envío; aporte de Mercado Libre en promociones; costo de 'Mi página'."
+  ],
+  "flex_turbo": {
+    "nota": "Ingresos del vendedor por entrega Flex (se pagan por venta, a los 8 días de la entrega). Tu costo real de mensajería va aparte. Cada fila: [hasta $33.000, usados o prueba gratis; nuevos desde $33.000 solo para MercadoLíder, Tienda Oficial o verde].",
+    "flex": {
+      "cercana": [
+        4990,
+        499
+      ],
+      "media": [
+        6990,
+        699
+      ],
+      "lejana": [
+        8990,
+        899
+      ],
+      "muy_lejana_origen_CABA": [
+        10490,
+        1049
+      ],
+      "otras_ciudades": [
+        4990,
+        499
+      ]
+    },
+    "turbo": {
+      "hasta_33000": {
+        "paga_comprador": 5990,
+        "cargo_flex": -390,
+        "cobras": 5600
+      },
+      "desde_33000": {
+        "paga_comprador": 2216.3,
+        "bonificacion": 599,
+        "cargo_flex": -390,
+        "cobras": 2425.3
+      }
+    },
+    "pendiente": "No está claro si el cargo Flex de $390 también aplica a Flex común."
+  },
+  "peso_volumetrico": {
+    "divisor": 4000,
+    "nota": "La Central de vendedores dice 6.000 y la ayuda dice 4.000. Se usa 4.000, que trae un ejemplo resuelto (40x30x25 cm = 7,5 kg) y es más conservador."
+  }
 }

@@ -288,7 +288,8 @@ td small.d{display:block;font-size:12px;line-height:1.3;margin-top:1px}
   function costoFijo(P, pf){ var f = filaPorPeso(FIJO_ME, pf), tr = T.costo_fijo.tramos_precio; return P < tr[0] ? f[1] : (P < tr[1] ? f[2] : f[3]); }
   function envioCosto(P, pf, rep){
     var i = bandIndex(pf), t = TABLA[i];
-    var lista = P < UMBRAL ? t[1] / 0.7 : (P < 50000 ? t[2] / 0.5 : t[3] / 0.5);   // precio de lista, sin descuento
+    // precio de lista, sin descuento; con reputación naranja o roja, desde $33.000 se paga la tarifa base de $50.000 o más
+    var lista = P < UMBRAL ? t[1] / 0.7 : ((P < 50000 && rep !== 'naranja') ? t[2] / 0.5 : t[3] / 0.5);
     var d = P >= UMBRAL ? REP[rep][1] : REP[rep][0];
     return Math.round(lista * (1 - d));
   }
@@ -450,6 +451,14 @@ td small.d{display:block;font-size:12px;line-height:1.3;margin-top:1px}
     if (!(num($('iibb').value) >= 0)) notas += '<div class="note">Todavía no cargaste la alícuota de Ingresos Brutos: el resultado no la incluye.</div>';
     if (cfg.sinPeso) notas += '<div class="note">No cargaste peso ni medidas: se usó la franja de envío hasta 0,3 kg.</div>';
     if (cfg.logistica === 'full' && cfg.fullDias > T.full.meses_stock_antiguo * 30) notas += '<div class="note">Con más de ' + T.full.meses_stock_antiguo + ' meses en Full hay cargos por stock antiguo que esta calculadora no incluye.</div>';
+    if (r.P >= UMBRAL && cfg.logistica !== 'flex' && !cfg.envioBajo) {
+      var bajo = calc(UMBRAL - 1, cfg, sel.pct);
+      if (r.queda < bajo.queda) {
+        var igual = null;
+        for (var pp = r.P; pp <= UMBRAL * 3; pp += 100) { if (calc(pp, cfg, sel.pct).queda >= bajo.queda) { igual = pp; break; } }
+        notas += '<div class="note info">A ' + money(UMBRAL - 1) + ' te quedarían ' + money(bajo.queda) + ' por venta, porque por debajo de ' + money(UMBRAL) + ' no pagás el envío.' + (igual ? ' Para igualarlo desde ' + money(UMBRAL) + ' tendrías que publicar a unos ' + money(igual) + '.' : '') + '</div>';
+      }
+    }
     if (r.P >= UMBRAL && cfg.logistica !== 'flex') notas += '<div class="note info">Desde $33.000 el comprador recibe envío gratis y ese costo lo paga el vendedor: ' + money(r.envio) + ' con IVA' + (cfg.envioManual != null ? ' (el que cargaste).' : (cfg.rep === 'naranja' ? ', sin descuento por reputación.' : ', con el descuento por reputación.')) + ' A cambio, desde ese precio ya no se cobra el costo fijo por unidad.</div>';
     if (cfg.logistica !== 'flex') {
       var pFis = num($('peso').value), tiene = l > 0 && a > 0 && h > 0;

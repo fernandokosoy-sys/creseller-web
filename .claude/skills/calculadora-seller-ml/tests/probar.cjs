@@ -55,6 +55,8 @@ const near = (n, a, b, tol = 1.5) => (Math.abs(a - b) <= tol ? ok : bad).push(`$
   near('7 tabla: precio menor a $33.000 con envío gratis opcional, 5 a 8 kg = $16.506', (await run(cfg({ costoBruto: 1, pf: 6, rep: 'verde', envioBajo: true }), 20000)).envio, 16506);
   near('7 tabla: naranja, 12 kg, $60.000 = precio de lista $30.380', await e('naranja', 60000, 12), 30380);
   near('7 tabla: amarilla, 12 kg, $40.000 = $16.548', await e('amarilla', 40000, 12), 16548);
+  near('7 naranja entre $33.000 y $49.999 paga la tarifa base de $50.000 o más ($13.580 hasta 0,3 kg)', await e('naranja', 40000, 0.2), 13580);
+  near('7 amarilla $60.000 hasta 0,3 kg = $8.148', await e('amarilla', 60000, 0.2), 8148);
   near('7 envío cargado a mano reemplaza a la tabla', (await run(cfg({ costoBruto: 1, pf: 12, envioManual: 14190 }), 60000)).envio, 14190, 0.01);
   // 8. Cuotas y solver
   near('8 costo 6 cuotas = 12,9 % del precio', (await run(cfg({ costoBruto: 1000 }), 48900, 12.9)).cuotas, 6308.1, 0.01);
@@ -96,6 +98,11 @@ const near = (n, a, b, tol = 1.5) => (Math.abs(a - b) <= tol ? ok : bad).push(`$
   (/\$15\.190/.test(await res()) ? ok : bad).push('10j 12 kg a $60.000 con Tienda Oficial: envío $15.190 de la tabla');
   await p.fill('#envioManual', '14190');
   (/\$14\.190/.test(await res()) ? ok : bad).push('10k el envío cargado a mano reemplaza a la tabla');
+  // salto en $33.000: avisa que por debajo te queda más
+  await p.fill('#envioManual', ''); await p.fill('#peso', '0,7'); await p.fill('#valor', '33000');
+  (/A \$32\.999 te quedarían/.test(await res()) ? ok : bad).push('10l precio de $33.000: avisa lo que quedaría a $32.999 y desde dónde se iguala');
+  await p.fill('#valor', '60000');
+  (!(/A \$32\.999 te quedarían/.test(await res())) ? ok : bad).push('10m precio alto: sin aviso del salto');
   // límites de medidas y peso por logística
   await p.fill('#envioManual', '');
   await p.fill('#largo', '100'); await p.fill('#ancho', '40'); await p.fill('#alto', '40'); await p.fill('#peso', '25');
