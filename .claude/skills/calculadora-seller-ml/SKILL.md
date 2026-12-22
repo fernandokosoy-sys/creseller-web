@@ -38,7 +38,7 @@ Genera un archivo HTML único, sin servidor, que el seller abre en el navegador:
    - Si el cargo de Mercado Libre se toma con IVA incluido (por defecto, sí).
    - Un link o captura de su tienda, para copiar la identidad visual.
 2. **Crear `vendedores/<slug>.json`** copiando `vendedores/_plantilla.json`. Si no se conoce el cargo por vender, dejar `"comision": null`.
-3. **Crear el tema** `temas/<slug>.css`: copiar `temas/neutro.css` y cambiar los colores y la tipografía según la tienda del seller (fondo, banda de la cabecera, color de acento, tipografía y un ícono simple en `icono_svg`). Mantener el modo oscuro. `temas/cemdash.css` es un ejemplo con textura propia (costura y capitoné).
+3. **Crear el tema** `temas/<slug>.css`: copiar `temas/neutro.css` y cambiar los colores y la tipografía según la tienda del seller (fondo, banda de la cabecera, color de acento, tipografía y un ícono simple en `icono_svg`). Mantener el modo oscuro.
 4. **Armar**:
    ```bash
    node scripts/build.cjs <slug> <carpeta de salida>
