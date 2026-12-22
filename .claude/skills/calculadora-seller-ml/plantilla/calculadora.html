@@ -1,0 +1,498 @@
+<title>{{TITULO}}</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="{{FONT_LINK}}">
+<style>
+/*TEMA_CSS*/
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5;
+  padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px}
+form.panel{display:flex;flex-direction:column;gap:22px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.row.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:520px){.row.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+label{display:block;font-size:13px;font-weight:500;margin-bottom:4px}
+.hint{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:3px}
+input[type=text],select{width:100%;min-width:0;padding:9px 10px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px}
+input[type=text]:focus,select:focus,summary:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.seg{display:flex;gap:0;margin-top:8px;border:1px solid var(--line);border-radius:6px;overflow:hidden;width:fit-content;max-width:100%}
+.seg label{margin:0;font-weight:400;padding:6px 12px;cursor:pointer;border-right:1px solid var(--line);background:var(--bg)}
+.seg label:last-child{border-right:0}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg input:checked+span{font-weight:600}
+.seg label:has(input:checked){background:var(--accent-soft);color:var(--ink)}
+.seg label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:-2px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:10px 0 0}
+.chk input{margin-top:3px}
+details{border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:500;font-size:14px}
+details .row{margin-top:12px}
+.result{position:sticky;top:12px;border-top:2px solid var(--glow)}
+@media (max-width:860px){.result{position:static}}
+.empty{color:var(--muted)}
+.empty h2{color:var(--ink)}
+.empty ul{padding-left:18px;margin:8px 0 0}
+.big{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:flex-end;margin-bottom:14px}
+.big .k{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.big .v{font-family:var(--font-body);font-weight:600;font-size:clamp(30px,5vw,40px);line-height:1.05}
+.big .v.pos{color:var(--accent)}
+.big .v.neg{color:var(--bad)}
+.big .sub{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{display:flex;height:16px;border-radius:4px;overflow:hidden;background:var(--soft);margin:12px 0 10px}
+.bar i{display:block;height:100%}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 14px;margin:0 0 16px;padding:0;list-style:none;font-size:13px}
+.legend li{display:flex;gap:7px;align-items:baseline}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:2px;flex:none;transform:translateY(1px)}
+.legend span{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 6px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+td{white-space:nowrap}
+td:first-child{white-space:normal}
+thead th{font-size:12px;font-weight:500;color:var(--muted);letter-spacing:.03em}
+tr.tot td{font-weight:600;border-bottom:1px solid var(--ink)}
+tr.sel td{background:var(--accent-soft)}
+td small{color:var(--muted)}
+td small.d{display:block;font-size:12px;line-height:1.3;margin-top:1px}
+.scroll{overflow-x:auto}
+.hint2{font-size:13px;color:var(--muted);margin:0 0 10px;max-width:62ch}
+.note{font-size:13px;padding:9px 12px;border-radius:6px;margin:10px 0 0;background:var(--warn-bg);color:var(--warn)}
+.note.bad{background:var(--bad-bg);color:var(--bad)}
+.note.info{background:var(--soft);color:var(--muted)}
+.sec{margin-top:22px}
+.foot{margin-top:24px;font-size:13px;color:var(--muted)}
+.foot h2{color:var(--ink);margin-top:6px}
+.foot ul{padding-left:18px;margin:6px 0 14px}
+.foot a{color:var(--accent)}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .25s ease}}
+</style>
+
+<main class="wrap">
+  <header class="top">
+    {{ICONO_SVG}}
+    <div>
+      <p class="eyebrow">Preparado por Creseller para {{VENDEDOR}}</p>
+      <h1>Calculadora de rentabilidad</h1>
+      <p class="lede">Cargá el costo de tu producto y te muestra cuánto se lleva Mercado Libre, cuánto el fisco y cuánto te queda, por Mercado Envíos, Flex o Full. Los cálculos se hacen en tu navegador y no se guarda ningún dato.</p>
+    </div>
+  </header>
+
+  <div class="grid">
+    <form id="f" class="panel" autocomplete="off">
+      <fieldset>
+        <h2>Tu producto</h2>
+        <label for="costo">Costo del producto ($)</label>
+        <input type="text" id="costo" inputmode="decimal" placeholder="Lo que te cuesta cada unidad">
+        <div class="seg" role="radiogroup" aria-label="El costo incluye IVA o no">
+          <label><input type="radio" name="costoTipo" id="costoNeto" value="neto" checked><span>Sin IVA</span></label>
+          <label><input type="radio" name="costoTipo" id="costoBruto" value="bruto"><span>Con IVA incluido</span></label>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <div>
+            <label for="comision">Cargo por vender (%)</label>
+            <input type="text" id="comision" inputmode="decimal" placeholder="{{COMISION_PLACEHOLDER}}" value="{{COMISION_VALOR}}">
+            <span class="hint">{{COMISION_HINT}}</span>
+          </div>
+          <div>
+            <label for="cupon">Descuento por cupón ($, opcional)</label>
+            <input type="text" id="cupon" inputmode="decimal" placeholder="0">
+            <span class="hint">Si ofrecés un cupón, Mercado Libre calcula sus cargos sobre el precio ya descontado.</span>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <h2>Qué querés saber</h2>
+        <label for="modo">Objetivo</label>
+        <select id="modo">
+          <option value="precio">Tengo el precio: ¿cuánto me queda?</option>
+          <option value="margen">Quiero un margen: ¿a qué precio publico?</option>
+          <option value="ganancia">Quiero ganar un monto: ¿a qué precio publico?</option>
+        </select>
+        <div style="margin-top:12px">
+          <label for="valor" id="valorLabel">Precio de publicación con IVA ($)</label>
+          <input type="text" id="valor" inputmode="decimal">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <h2>Envío</h2>
+        <div class="row four">
+          <div><label for="peso">Peso del paquete (kg)</label><input type="text" id="peso" inputmode="decimal" placeholder="ej. 12"></div>
+          <div><label for="largo">Largo (cm)</label><input type="text" id="largo" inputmode="decimal"></div>
+          <div><label for="ancho">Ancho (cm)</label><input type="text" id="ancho" inputmode="decimal"></div>
+          <div><label for="alto">Alto (cm)</label><input type="text" id="alto" inputmode="decimal"></div>
+        </div>
+        <span class="hint" id="pesoHint">Se usa el mayor entre el peso real y el volumétrico (largo × ancho × alto ÷ 4.000).</span>
+        <div style="margin-top:12px">
+          <label for="logistica">Cómo enviás<span class="hint">Mercado Envíos: Mercado Libre retira o recibe el paquete. Flex: lo entregás vos. Full: tu stock está en un depósito de Mercado Libre.</span></label>
+          <select id="logistica">
+            <option value="me" {{SEL_LOG_me}}>Mercado Envíos (Colecta o puntos de despacho)</option>
+            <option value="flex" {{SEL_LOG_flex}}>Flex (entrega propia)</option>
+            <option value="full" {{SEL_LOG_full}}>Full (depósito de Mercado Libre)</option>
+          </select>
+        </div>
+        <div class="row" id="flexCampos" hidden style="margin-top:12px">
+          <div><label for="flexCosto">Costo de tu entrega ($, sin IVA)</label><input type="text" id="flexCosto" inputmode="decimal" placeholder="0"></div>
+          <div><label for="flexAcred">Lo que te acredita Mercado Libre por envío ($, sin IVA)</label><input type="text" id="flexAcred" inputmode="decimal" placeholder="0"><span class="hint">Confirmá en tu cuenta el valor, según la zona del comprador.</span></div>
+        </div>
+        <div class="row" id="fullCampos" hidden style="margin-top:12px">
+          <div>
+            <label for="fullTam">Tamaño en Full</label>
+            <select id="fullTam">
+{{FULL_OPCIONES}}
+            </select>
+            <span class="hint">Es el tamaño que Mercado Libre le asigna a tu producto. El valor es por unidad y por día de almacenamiento.</span>
+          </div>
+          <div><label for="fullDias">Días promedio en Full</label><input type="text" id="fullDias" inputmode="numeric" placeholder="ej. 30"><span class="hint">Cuántos días está en promedio cada unidad en el depósito antes de venderse.</span></div>
+          <div><label for="fullColecta">Colecta a Full por unidad ($ con IVA)</label><input type="text" id="fullColecta" inputmode="decimal" placeholder="0"><span class="hint">Lo que pagás por llevar cada unidad al depósito.</span></div>
+        </div>
+        <div style="margin-top:12px" id="envioManualBox">
+          <label for="envioManual">Costo de envío a tu cargo ($ con IVA, opcional)<span class="hint">Si lo cargás, se usa en lugar de la tabla de Mercado Libre. Sirve, por ejemplo, para un valor que ya viste en el detalle de una venta tuya. Si vendés un kit, pagás un solo envío por cada kit.</span></label>
+          <input type="text" id="envioManual" inputmode="decimal" placeholder="Usar la tabla">
+        </div>
+        <div style="margin-top:12px">
+          <label for="rep">Tu reputación en Mercado Libre<span class="hint">Mercado Libre te descuenta parte del envío según cómo vendés. Si recién empezás, elegí "Sin reputación": tenés el mismo 50 % de descuento que un vendedor verde.</span></label>
+          <select id="rep">
+            <option value="sin" {{SEL_REP_sin}}>Sin reputación (vendedor nuevo)</option>
+            <option value="verde" {{SEL_REP_verde}}>Verde, MercadoLíder o Tienda Oficial</option>
+            <option value="amarilla" {{SEL_REP_amarilla}}>Amarilla</option>
+            <option value="naranja" {{SEL_REP_naranja}}>Naranja o roja</option>
+          </select>
+        </div>
+        <label class="chk" for="envioBajo"><input type="checkbox" id="envioBajo"><span>Ofrezco envío gratis también por debajo de $33.000<span class="hint">Mercado Libre ofrece envío gratis al comprador desde $33.000. Por debajo de ese precio es opcional: si no lo ofrecés, el envío lo paga el comprador.</span></span></label>
+      </fieldset>
+
+      <fieldset>
+        <h2>Impuestos y otros costos</h2>
+        <div class="row">
+          <div>
+            <label for="cond">Condición fiscal</label>
+            <select id="cond">
+              <option value="ri" {{SEL_COND_ri}}>Responsable Inscripto (recupera IVA)</option>
+              <option value="otro" {{SEL_COND_otro}}>Monotributo u otra (no recupera IVA)</option>
+            </select>
+          </div>
+          <div>
+            <label for="iibb">Ingresos Brutos (%)</label>
+            <input type="text" id="iibb" inputmode="decimal" placeholder="ej. 3,5">
+            <span class="hint">Cargá la que te indique tu contador.</span>
+          </div>
+          <div>
+            <label for="ads">Publicidad (% del precio)</label>
+            <input type="text" id="ads" inputmode="decimal" placeholder="0">
+            <span class="hint">Tal como la ves en el panel de Mercado Libre, sin IVA.</span>
+          </div>
+          <div>
+            <label for="otros">Otras retenciones sin recupero (% del ingreso neto)</label>
+            <input type="text" id="otros" inputmode="decimal" placeholder="0">
+            <span class="hint">Poné solo las que no recuperás.</span>
+          </div>
+        </div>
+        <label class="chk" for="cd"><input type="checkbox" id="cd" {{CD_CHECKED}}><span>Incluir impuesto a créditos y débitos (1,2 %)<span class="hint">0,6 % cuando se acredita el cobro en Mercado Pago y 0,6 % cuando retirás o transferís el dinero. Aplica a personas jurídicas; una parte puede computarse.</span></span></label>
+      </fieldset>
+
+      <fieldset>
+        <h2>Forma de cobro</h2>
+        <label for="cuotas">Cuotas que ofrecés</label>
+        <select id="cuotas"></select>
+        <span class="hint">Si ofrecés cuotas, el comprador paga en partes y el costo de esa financiación lo paga el vendedor. Abajo ves el resultado con cada opción.</span>
+      </fieldset>
+
+      <details>
+        <summary>Opciones avanzadas</summary>
+        <div class="row">
+          <div><label for="dineroMes">Costo del dinero (% mensual)</label><input type="text" id="dineroMes" inputmode="decimal" placeholder="0"></div>
+          <div><label for="dias">Días hasta cobrar</label><input type="text" id="dias" inputmode="numeric" value="14"><span class="hint">Sin reputación: 14 días desde la entrega. En Full: 6 días.</span></div>
+          <div><label for="mensual">Costos fijos mensuales de Mercado Libre ($ con IVA)</label><input type="text" id="mensual" inputmode="decimal" placeholder="0"><span class="hint">Por ejemplo, el cargo mensual de "Mi página". Se reparte entre las unidades que vendés por mes.</span></div>
+          <div><label for="unidades">Unidades que vendés por mes</label><input type="text" id="unidades" inputmode="numeric" placeholder="0"></div>
+        </div>
+        <div style="margin-top:12px"><label for="paso">Redondeo del precio sugerido</label><select id="paso"><option value="1">Exacto (a $1)</option><option value="10" selected>A $10</option><option value="100">A $100</option></select></div>
+      </details>
+    </form>
+
+    <aside class="panel result" id="resultado" aria-live="polite"><div id="resBody"></div></aside>
+  </div>
+
+  <section class="foot" aria-labelledby="glosH">
+    <h2 id="glosH">Cómo leer los resultados</h2>
+    <ul>
+      <li><b>Ingreso neto:</b> el precio de venta sin el IVA. El margen se calcula sobre ese valor.</li>
+      <li><b>Cargo por vender y costo fijo:</b> lo que Mercado Libre cobra por usar la plataforma en cada venta.</li>
+      <li><b>Envío a tu cargo:</b> desde $33.000 el comprador recibe envío gratis y el costo lo paga el vendedor.</li>
+      <li><b>Full:</b> guardás tu stock en un depósito de Mercado Libre y pagás por unidad y por día de almacenamiento, además de llevar cada unidad al depósito (colecta).</li>
+      <li><b>Cuotas:</b> el comprador paga en partes. Esa financiación tiene un costo que Mercado Libre le traslada al vendedor; si querés ganar lo mismo, publicás a un precio mayor.</li>
+      <li><b>Cupón:</b> si descontás con un cupón, el descuento sale de tu bolsillo y los cargos se calculan sobre el precio ya descontado.</li>
+      <li><b>IVA:</b> no es un costo. Lo cobrás al comprador y lo descontás del IVA de tus compras y gastos; solo le pagás al fisco la diferencia. Por eso el cálculo se hace sobre el precio sin IVA.</li>
+      <li><b>Ingresos Brutos:</b> impuesto provincial sobre las ventas.</li>
+      <li><b>Créditos y débitos:</b> impuesto sobre los movimientos del dinero: 0,6 % cuando se acredita el cobro y 0,6 % cuando lo retirás.</li>
+      <li><b>Te queda:</b> lo que sobra de cada venta una vez descontado todo lo anterior, antes de los gastos fijos de tu negocio.</li>
+    </ul>
+  </section>
+
+  <section class="foot" aria-labelledby="fuentesH">
+    <h2 id="fuentesH">Qué usa esta calculadora</h2>
+    <ul>{{QUE_USA}}</ul>
+    <h2>Datos a confirmar</h2>
+    <ul>{{DATOS_A_CONFIRMAR}}</ul>
+    <p>{{FUENTES}}</p>
+  </section>
+</main>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* Tarifas oficiales de Mercado Libre: se inyectan desde datos/tarifas.json al armar la calculadora. */
+  var T = /*TARIFAS_JSON*/null;
+  var tope = function(f){ return [f[0] == null ? Infinity : f[0]].concat(f.slice(1)); };
+  var TABLA = T.envio_gratis.tabla.map(tope);       // [tope kg, <$33.000, $33.000-$49.999, desde $50.000], descuentos de reputación verde ya aplicados
+  var FIJO_ME = T.costo_fijo.me.map(tope);          // [tope kg, hasta $14.999, $15.000-$23.999, $24.000-$32.999]
+  var FIJO_FLEX = T.costo_fijo.flex;                // en Flex depende solo del precio
+  var REP = T.envio_gratis.descuentos;              // descuento [<$33.000, >=$33.000] por reputación
+  var UMBRAL = T.umbral_envio_gratis;
+  var FULL_DIA = T.full.almacenamiento_dia;         // por unidad y por día, con IVA
+  var LIM = T.limites;
+  var CUOTAS = T.cuotas.opciones;
+  var COLORS = { ml:'var(--c-ml)', prod:'var(--c-prod)', fisco:'var(--c-fisco)', ads:'var(--c-ads)', dinero:'var(--c-dinero)', queda:'var(--c-queda)' };
+
+  CUOTAS.forEach(function(c){
+    var o = document.createElement('option'); o.value = c[0];
+    o.textContent = c[1] + (c[2] ? ' (cuesta ' + String(c[2]).replace('.', ',') + ' % del precio)' : '');
+    $('cuotas').appendChild(o);
+  });
+
+  function num(s){
+    if (s == null) return NaN;
+    s = String(s).trim().replace(/[$\s]/g, '');
+    if (!s) return NaN;
+    if (s.indexOf(',') >= 0) s = s.replace(/\./g, '').replace(',', '.');
+    else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+    var n = Number(s);
+    return isFinite(n) ? n : NaN;
+  }
+  function money(n){
+    var r = Math.round(n);
+    if (r === 0) r = 0;
+    return (r < 0 ? '\u2212' : '') + '$' + Math.abs(r).toLocaleString('es-AR');
+  }
+  function pct(x, d){ return (x * 100).toFixed(d == null ? 1 : d).replace('.', ',') + ' %'; }
+
+  function bandIndex(pf){ for (var i = 0; i < TABLA.length; i++) if (pf <= TABLA[i][0]) return i; return TABLA.length - 1; }
+  function filaPorPeso(tabla, pf){ for (var i = 0; i < tabla.length; i++) if (pf <= tabla[i][0]) return tabla[i]; return tabla[tabla.length - 1]; }
+  function costoFijo(P, pf){ var f = filaPorPeso(FIJO_ME, pf), tr = T.costo_fijo.tramos_precio; return P < tr[0] ? f[1] : (P < tr[1] ? f[2] : f[3]); }
+  function envioCosto(P, pf, rep){
+    var i = bandIndex(pf), t = TABLA[i];
+    var lista = P < UMBRAL ? t[1] / 0.7 : (P < 50000 ? t[2] / 0.5 : t[3] / 0.5);   // precio de lista, sin descuento
+    var d = P >= UMBRAL ? REP[rep][1] : REP[rep][0];
+    return Math.round(lista * (1 - d));
+  }
+
+  function readCfg(){
+    var neto = $('costoNeto').checked, c = num($('costo').value);
+    var p = num($('peso').value), l = num($('largo').value), a = num($('ancho').value), h = num($('alto').value);
+    var vol = (l > 0 && a > 0 && h > 0) ? l * a * h / 4000 : 0;
+    var pf = Math.max(p > 0 ? p : 0, vol), sinPeso = !(pf > 0);
+    if (sinPeso) pf = 0.3;
+    var d = function(id, def){ var n = num($(id).value); return n >= 0 ? n : def; };
+    var manual = num($('envioManual').value);
+    return {
+      ri: $('cond').value === 'ri',
+      costoBruto: neto ? c * 1.21 : c,
+      comision: num($('comision').value), cupon: d('cupon', 0),
+      pf: pf, sinPeso: sinPeso, pesoAlto: pf > 2,
+      rep: $('rep').value, envioBajo: $('envioBajo').checked, envioManual: manual >= 0 ? manual : null,
+      iibb: d('iibb', 0), ads: d('ads', 0), otros: d('otros', 0),
+      cd: $('cd').checked, dineroMes: d('dineroMes', 0), dias: d('dias', 14),
+      logistica: $('logistica').value, flexCosto: d('flexCosto', 0), flexAcred: d('flexAcred', 0),
+      fullTam: $('fullTam').value, fullDias: d('fullDias', 0), fullColecta: d('fullColecta', 0),
+      mensual: d('mensual', 0), unidades: d('unidades', 0),
+      paso: (num($('paso').value) > 0 ? num($('paso').value) : 10)
+    };
+  }
+
+  /* Una venta al precio de publicación P (con IVA). El cálculo económico va todo sin IVA; el IVA se informa aparte porque no es un costo. */
+  function calc(P, cfg, cuotaPct){
+    var iva = cfg.ri ? 1.21 : 1;
+    var Pe = P - (cfg.cupon || 0);                          // precio de venta: el publicado menos el cupón
+    var N = Pe / iva;                                       // ingreso neto: el precio de venta sin IVA
+    var modo = cfg.logistica || 'me';
+    var fila = P < 15000 ? 0 : (P < 24000 ? 1 : 2);
+    var comision = Pe * cfg.comision / 100;
+    var fijo = P < UMBRAL ? (modo === 'flex' ? FIJO_FLEX[fila] : costoFijo(P, cfg.pf)) : 0;   // en Flex el costo fijo depende solo del precio
+    var aplicaEnvio = modo !== 'flex' && (P >= UMBRAL || cfg.envioBajo);
+    var envio = aplicaEnvio ? (cfg.envioManual != null ? cfg.envioManual : envioCosto(P, cfg.pf, cfg.rep)) : 0;
+    var cuotas = Pe * cuotaPct / 100;
+    var full = modo === 'full' ? (FULL_DIA[cfg.fullTam || 'peq'] * (cfg.fullDias || 0) + (cfg.fullColecta || 0)) : 0;   // se factura aparte, con IVA
+    var mens = (cfg.mensual > 0 && cfg.unidades > 0) ? cfg.mensual / cfg.unidades : 0;   // costos fijos mensuales (por ejemplo "Mi página") repartidos entre las unidades que vendés, con IVA
+    var G = comision + fijo + envio + cuotas + full + mens;      // cargos de Mercado Libre, con IVA incluido
+    var deposito = Pe - (comision + fijo + envio + cuotas);   // lo que Mercado Libre deposita en la venta
+    var flexNeto = modo === 'flex' ? ((cfg.flexCosto || 0) - (cfg.flexAcred || 0)) : 0;   // tu entrega menos lo que acredita Mercado Libre, sin IVA
+    var adsNet = Pe * cfg.ads / 100;                      // la publicidad como la muestra el panel, sin IVA
+    var debito = cfg.ri ? Pe - N : 0;
+    var credito = cfg.ri ? (cfg.costoBruto * 21 / 121 + G * 21 / 121 + adsNet * 0.21) : 0;
+    var ivaPagar = debito - credito;
+    var n = { comision: comision / iva, fijo: fijo / iva, envio: envio / iva, cuotas: cuotas / iva, full: full / iva, mens: mens / iva,
+      costo: cfg.costoBruto / iva, ads: cfg.ri ? adsNet : adsNet * 1.21, flex: flexNeto };
+    var iibb = N * cfg.iibb / 100;
+    var cd = cfg.cd ? (P * T.impuestos.creditos_debitos.al_acreditar + deposito * T.impuestos.creditos_debitos.al_retirar) : 0;  // 0,6 % al acreditar el cobro (sobre lo que paga el comprador) y 0,6 % al retirar
+    var otros = N * cfg.otros / 100;                      // misma base que Ingresos Brutos: el precio sin IVA
+    var dinero = deposito * (cfg.dineroMes / 100) * (cfg.dias / 30);
+    var queda = N - n.comision - n.fijo - n.envio - n.cuotas - n.full - n.mens - n.flex - n.costo - n.ads - iibb - cd - otros - dinero;
+    return { P:P, Pe:Pe, N:N, comision:comision, fijo:fijo, envio:envio, cuotas:cuotas, full:full, mens:mens, G:G, deposito:deposito, n:n,
+      costo:cfg.costoBruto, debito:debito, credito:credito, ivaPagar:ivaPagar, iibb:iibb, cd:cd,
+      otros:otros, dinero:dinero, queda:queda, margenN: N > 0 ? queda / N : -Infinity, margenP: Pe > 0 ? queda / Pe : -Infinity };
+  }
+
+  function solve(kind, target, cfg, cuotaPct){
+    var test = function(P){
+      if (P <= (cfg.cupon || 0)) return null;
+      var r = calc(P, cfg, cuotaPct);
+      return (kind === 'margen' ? r.margenN >= target / 100 : r.queda >= target) ? r : null;
+    };
+    var gruesa = 100, paso = cfg.paso;
+    for (var P = gruesa; P <= 3000000; P += gruesa){
+      var hit = test(P);
+      if (!hit) continue;
+      if (paso >= gruesa) return hit;
+      for (var Q = P - gruesa + paso; Q < P; Q += paso){ var r = test(Q); if (r) return r; }
+      return hit;
+    }
+    return null;
+  }
+
+  function resultFor(modo, val, cfg, cuotaPct){
+    return modo === 'precio' ? calc(val, cfg, cuotaPct) : solve(modo, val, cfg, cuotaPct);
+  }
+
+  function empty(msg){
+    $('resBody').innerHTML = '<div class="empty"><h2>' + msg + '</h2>' +
+      '<p>Cuando cargues los datos vas a ver:</p><ul>' +
+      '<li>cuánto se lleva Mercado Libre por comisión, costo fijo, envío y Full;</li>' +
+      '<li>cuánto va a impuestos (el IVA se informa aparte, porque no es un costo);</li>' +
+      '<li>cuánto te queda por cada venta, y el precio para llegar al margen que busques;</li>' +
+      '<li>el resultado con cada forma de envío y con cada opción de cuotas.</li></ul></div>';
+  }
+
+  function render(){
+    var lg = $('logistica').value;
+    $('flexCampos').hidden = lg !== 'flex';
+    $('fullCampos').hidden = lg !== 'full';
+    $('envioManualBox').hidden = lg === 'flex';
+    var modo = $('modo').value, val = num($('valor').value), cfg = readCfg();
+    $('valorLabel').textContent = { precio:'Precio de publicación con IVA ($)', margen:'Margen que querés sobre el ingreso neto (%)', ganancia:'Ganancia que querés por unidad ($)' }[modo];
+    var vol = ''; var l = num($('largo').value), a = num($('ancho').value), h = num($('alto').value);
+    if (l > 0 && a > 0 && h > 0){ var v = l * a * h / 4000; vol = ' Peso volumétrico: ' + v.toLocaleString('es-AR', {maximumFractionDigits:2}) + ' kg.'; }
+    $('pesoHint').textContent = 'Se usa el mayor entre el peso real y el volumétrico (largo × ancho × alto ÷ 4.000).' + vol;
+
+    if (!(cfg.costoBruto > 0)) return empty('Cargá el costo de tu producto');
+    if (!(cfg.comision >= 0)) return empty('Cargá el cargo por vender de tu categoría');
+    if (!(val > 0)) return empty(modo === 'precio' ? 'Cargá el precio de publicación' : (modo === 'margen' ? 'Cargá el margen que querés' : 'Cargá la ganancia que querés'));
+    if (modo === 'precio' && val <= cfg.cupon) return empty('El precio de publicación tiene que ser mayor que el cupón');
+
+    var selId = $('cuotas').value, rows = CUOTAS.map(function(c){ return { id:c[0], nombre:c[1], pct:c[2], r:resultFor(modo, val, cfg, c[2]) }; });
+    var sel = rows.filter(function(x){ return x.id === selId; })[0];
+    if (!sel.r) { $('resBody').innerHTML = '<div class="note bad">Con estos costos no se llega a ese objetivo a ningún precio. Probá con un margen o una ganancia menor.</div>'; return; }
+    var r = sel.r, neg = r.queda < 0;
+
+    var imp = r.iibb + r.cd + r.otros;
+    var segs = [
+      ['Mercado Libre y envío', Math.max(r.n.comision + r.n.fijo + r.n.envio + r.n.cuotas + r.n.full + r.n.mens + r.n.flex, 0), 'ml'], ['Costo del producto', r.n.costo, 'prod'], ['Publicidad', r.n.ads, 'ads'],
+      ['Impuestos', imp, 'fisco'], ['Costo del dinero', r.dinero, 'dinero'], ['Te queda', Math.max(r.queda, 0), 'queda']
+    ].filter(function(s){ return s[1] > 0.5; });
+    var tot = segs.reduce(function(s, x){ return s + x[1]; }, 0);
+    var bar = segs.map(function(s){ return '<i style="width:' + (s[1] / tot * 100).toFixed(2) + '%;background:' + COLORS[s[2]] + '" title="' + s[0] + '"></i>'; }).join('');
+    var legend = segs.map(function(s){ return '<li><b style="background:' + COLORS[s[2]] + '"></b>' + s[0] + ' <span>' + money(s[1]) + ' · ' + pct(s[1] / r.N, 0) + '</span></li>'; }).join('');
+
+    function line(label, v, o){
+      o = o || {}; if (!o.always && Math.abs(v) < 0.5) return '';
+      return '<tr' + (o.cls ? ' class="' + o.cls + '"' : '') + '><td>' + label + (o.desc ? '<small class="d">' + o.desc + '</small>' : '') + '</td><td>' + (o.plus ? money(v) : money(-v)) + '</td><td><small>' + pct(v / r.N, 1) + '</small></td></tr>';
+    }
+    function info(label, v, desc, neg){
+      return '<tr><td>' + label + '<small class="d">' + desc + '</small></td><td>' + (neg ? money(-v) : money(v)) + '</td><td></td></tr>';
+    }
+    var tbl = '<table><thead><tr><th>Concepto' + (cfg.ri ? ' (sin IVA)' : '') + '</th><th>Monto</th><th>% del ingreso neto</th></tr></thead><tbody>' +
+      info('Precio de publicación', r.P, 'Lo que ve el comprador' + (cfg.ri ? ', con IVA' : '')) +
+      (cfg.cupon > 0 ? info('Cupón', cfg.cupon, 'Descuento que ofrecés; sale de tu bolsillo', true) : '') +
+      line('Ingreso neto', r.N, { plus:true, always:true, cls:'tot', desc: cfg.ri ? 'El precio de venta sin IVA. El IVA no es tuyo ni es un costo' : 'Lo que cobrás por la venta' }) +
+      line('Cargo por vender (' + String(cfg.comision).replace('.', ',') + ' %)', r.n.comision, { desc:'Lo que Mercado Libre cobra por cada venta' }) +
+      line('Costo fijo por unidad', r.n.fijo, { desc:'Cargo fijo de Mercado Libre en ventas de menos de $33.000' }) +
+      line('Envío a tu cargo', r.n.envio, { desc:'Envío gratis que recibe el comprador; lo paga el vendedor' }) +
+      line('Costo de las cuotas', r.n.cuotas, { desc:'Costo de la financiación: Mercado Libre se lo traslada al vendedor' }) +
+      line('Almacenamiento y colecta en Full', r.n.full, { desc:'Por unidad: días en el depósito más la colecta' }) +
+      line('Costos fijos mensuales', r.n.mens, { desc:'Por ejemplo "Mi página", repartido entre las unidades que vendés por mes' }) +
+      line('Entrega Flex', r.n.flex, { desc:'Tu costo de entrega menos lo que te acredita Mercado Libre' }) +
+      line('Costo del producto', r.n.costo, { always:true, desc:'Lo que te cuesta cada unidad' }) +
+      line('Publicidad', r.n.ads, { desc:'La que ves en el panel de Mercado Libre' }) +
+      line('Ingresos Brutos', r.iibb, { desc:'Impuesto provincial sobre el ingreso neto' }) +
+      line('Impuesto a créditos y débitos', r.cd, { desc:'0,6 % cuando se acredita el cobro y 0,6 % cuando retirás el dinero' }) +
+      line('Otras retenciones', r.otros, { desc:'Retenciones que no recuperás' }) +
+      line('Costo del dinero', r.dinero, { desc:'Lo que cuesta esperar para cobrar' }) +
+      line('Te queda', r.queda, { plus:true, always:true, cls:'tot', desc:'Lo que sobra de la venta, antes de los gastos fijos de tu negocio' }) + '</tbody></table>';
+
+    var ivaNota = cfg.ri ? '<div class="note info"><b>El IVA no es un costo.</b> En esta venta cobrás ' + money(r.debito) + ' de IVA al comprador y descontás ' + money(r.credito) + ' del IVA de tus compras y gastos: ' + (r.ivaPagar >= 0 ? 'le pagás ' + money(r.ivaPagar) + ' al fisco' : 'te queda un saldo a favor de ' + money(-r.ivaPagar)) + '. No cambia lo que te queda. Mercado Libre te deposita ' + money(r.deposito) + ' (incluye el IVA de la venta, antes de las retenciones).</div>' : '';
+
+    var variantes = [['me', 'Mercado Envíos'], ['flex', 'Flex'], ['full', 'Full']].map(function(v){
+      var x = calc(r.P, Object.assign({}, cfg, { logistica:v[0] }), sel.pct);
+      var faltan = (v[0] === 'flex' && !(cfg.flexCosto > 0 || cfg.flexAcred > 0)) || (v[0] === 'full' && !(cfg.fullDias > 0 || cfg.fullColecta > 0));
+      if (faltan) return '<tr><td>' + v[1] + '</td><td colspan="3" style="white-space:normal"><small>Cargá tus datos de ' + (v[0] === 'flex' ? 'entrega Flex' : 'Full') + ' arriba, en "Cómo enviás", para compararlo.</small></td></tr>';
+      return '<tr' + (cfg.logistica === v[0] ? ' class="sel"' : '') + '><td>' + v[1] + '</td><td>' + money(x.n.fijo + x.n.envio + x.n.flex + x.n.full) + '</td><td>' + money(x.queda) + '</td><td>' + pct(x.margenN, 1) + '</td></tr>';
+    }).join('');
+    var cmp = '<div class="sec"><h3>Según cómo lo envíes</h3><p class="hint2">Por debajo de $33.000, el costo fijo de Mercado Envíos y Full depende del peso del paquete (el mayor entre el real y el volumétrico) y el de Flex solo del precio. Desde $33.000, en Mercado Envíos y Full el envío gratis lo paga el vendedor; en Flex pagás tu propia entrega y Mercado Libre te acredita un monto. Full suma el almacenamiento y la colecta. Cargá esos datos arriba, en "Cómo enviás", para completar la comparación.</p><div class="scroll"><table><thead><tr><th>Cómo enviás</th><th>Costo de logística</th><th>Te queda</th><th>Margen s/ ingreso neto</th></tr></thead><tbody>' + variantes + '</tbody></table></div></div>';
+
+    var notas = '';
+    var aplicaEnvio = cfg.logistica !== 'flex' && (r.P >= UMBRAL || cfg.envioBajo);
+    if (!(num($('iibb').value) >= 0)) notas += '<div class="note">Todavía no cargaste la alícuota de Ingresos Brutos: el resultado no la incluye.</div>';
+    if (cfg.sinPeso) notas += '<div class="note">No cargaste peso ni medidas: se usó la franja de envío hasta 0,3 kg.</div>';
+    if (cfg.logistica === 'full' && cfg.fullDias > T.full.meses_stock_antiguo * 30) notas += '<div class="note">Con más de ' + T.full.meses_stock_antiguo + ' meses en Full hay cargos por stock antiguo que esta calculadora no incluye.</div>';
+    if (r.P >= UMBRAL && cfg.logistica !== 'flex') notas += '<div class="note info">Desde $33.000 el comprador recibe envío gratis y ese costo lo paga el vendedor: ' + money(r.envio) + ' con IVA' + (cfg.envioManual != null ? ' (el que cargaste).' : (cfg.rep === 'naranja' ? ', sin descuento por reputación.' : ', con el descuento por reputación.')) + ' A cambio, desde ese precio ya no se cobra el costo fijo por unidad.</div>';
+    if (cfg.logistica !== 'flex') {
+      var pFis = num($('peso').value), tiene = l > 0 && a > 0 && h > 0;
+      var suma = tiene ? l + a + h : 0, ladoMax = tiene ? Math.max(l, a, h) : 0, volKg = tiene ? l * a * h / 4000 : 0;
+      var topeLado = cfg.logistica === 'full' ? LIM.lado_full_cm : LIM.lado_colecta_cm, exc = [];
+      if (pFis > LIM.peso_fisico_kg) exc.push('el peso físico supera los ' + LIM.peso_fisico_kg + ' kg');
+      if (cfg.logistica === 'me' && volKg > LIM.volumetrico_kg) exc.push('el peso volumétrico supera los ' + LIM.volumetrico_kg + ' kg');
+      if (suma > LIM.suma_lados_cm) exc.push('la suma de los lados supera los ' + LIM.suma_lados_cm + ' cm');
+      if (ladoMax > topeLado) exc.push('el lado más largo supera los ' + topeLado + ' cm');
+      if (exc.length) notas = '<div class="note">Con estas medidas ' + exc.join(', ') + '. Mercado Libre puede rechazar el paquete o desactivar los envíos de la publicación; para paquetes grandes recomienda coordinar el envío con el comprador.</div>' + notas;
+      else if (cfg.logistica === 'me' && ladoMax > LIM.lado_full_cm) notas += '<div class="note info">Con un lado de más de ' + LIM.lado_full_cm + ' cm el paquete entra por Colecta, pero no por los centros de envío ni por Full, que aceptan hasta ' + LIM.lado_full_cm + ' cm.</div>';
+    }
+    if (neg) notas = '<div class="note bad">A este precio perdés ' + money(-r.queda) + ' por cada venta.</div>' + notas;
+    if (sel.pct > 0) notas += '<div class="note info">Elegiste cobrar en cuotas: el comprador paga en partes y vos cobrás la venta, pero la financiación tiene un costo que paga el vendedor (' + String(sel.pct).replace('.', ',') + ' % del precio, ' + money(r.cuotas) + ' en esta venta). Podés absorberlo y ganar menos, o subir el precio para ganar lo mismo.</div>';
+    if (modo !== 'precio') notas += '<div class="note info">Precio calculado para ' + sel.nombre.toLowerCase() + ': el más bajo que cumple tu objetivo' + (cfg.paso > 1 ? ', redondeado a $' + cfg.paso : '') + '.</div>';
+
+    var grid;
+    if (modo === 'precio') {
+      var base = rows.filter(function(x){ return x.id === 'unico'; })[0].r;
+      grid = '<div class="sec"><h3>Con cada forma de cobro</h3><p class="hint2">Cuando ofrecés cuotas, el comprador paga en partes y vos cobrás la venta, pero la financiación tiene un costo y lo paga el vendedor: Mercado Libre lo descuenta de cada venta (el porcentaje entre paréntesis). Vos decidís: publicar al mismo precio y ganar menos, o subir el precio para ganar lo mismo. La última columna te dice a cuánto publicar para mantener tu margen de pago único (' + pct(base.margenN, 1) + ' del ingreso neto), con los costos de envío y costo fijo que correspondan a ese precio.</p><div class="scroll"><table><thead><tr><th>Forma de cobro</th><th>Te queda a tu precio</th><th>Margen</th><th>Precio para mantener el margen</th></tr></thead><tbody>' +
+        rows.map(function(x){
+          var eq = x.id === 'unico' ? x.r : solve('margen', base.margenN * 100, cfg, x.pct);
+          return '<tr' + (x.id === selId ? ' class="sel"' : '') + '><td>' + x.nombre + (x.pct ? ' <small>(' + String(x.pct).replace('.', ',') + ' %)</small>' : '') + '</td><td>' + money(x.r.queda) + '</td><td>' + pct(x.r.margenN, 1) + '</td><td>' + (eq ? '<b>' + money(eq.P) + '</b>' : 'No se alcanza') + '</td></tr>';
+        }).join('') + '</tbody></table></div></div>';
+    } else {
+      grid = '<div class="sec"><h3>Con cada forma de cobro</h3><p class="hint2">Cuando ofrecés cuotas, la financiación tiene un costo que paga el vendedor: Mercado Libre lo descuenta de cada venta. Por eso, para ganar lo mismo, el precio tiene que ser más alto. Esta tabla muestra a cuánto publicar con cada forma de cobro para llegar a tu objetivo, con los costos de envío y costo fijo que correspondan a cada precio.</p><div class="scroll"><table><thead><tr><th>Forma de cobro</th><th>Precio a publicar</th><th>Te queda</th><th>Margen s/ ingreso neto</th></tr></thead><tbody>' +
+        rows.map(function(x){
+          if (!x.r) return '<tr><td>' + x.nombre + '</td><td colspan="3">No se alcanza</td></tr>';
+          return '<tr' + (x.id === selId ? ' class="sel"' : '') + '><td>' + x.nombre + (x.pct ? ' <small>(' + String(x.pct).replace('.', ',') + ' %)</small>' : '') + '</td><td><b>' + money(x.r.P) + '</b></td><td>' + money(x.r.queda) + '</td><td>' + pct(x.r.margenN, 1) + '</td></tr>';
+        }).join('') + '</tbody></table></div></div>';
+    }
+
+    $('resBody').innerHTML =
+      '<div class="big"><div><div class="k">Te queda por venta</div><div class="v ' + (neg ? 'neg' : 'pos') + '">' + money(r.queda) + '</div></div>' +
+      '<div><div class="k">Precio de publicación</div><div class="v" style="font-size:clamp(22px,3.5vw,28px)">' + money(r.P) + '</div></div>' +
+      '<div class="sub">' + pct(r.margenN, 1) + ' del ingreso neto · ' + pct(r.margenP, 1) + ' del precio de venta</div></div>' +
+      '<div class="bar" role="img" aria-label="Distribución del ingreso neto">' + bar + '</div><ul class="legend">' + legend + '</ul>' + tbl + ivaNota + notas + cmp + grid;
+  }
+
+  $('f').addEventListener('input', render);
+  $('f').addEventListener('change', render);
+  $('f').addEventListener('submit', function(e){ e.preventDefault(); });
+  window.__calc = { calc:calc, solve:solve, readCfg:readCfg, render:render };
+  render();
+})();
+</script>

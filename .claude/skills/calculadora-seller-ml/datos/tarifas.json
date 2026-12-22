@@ -1,0 +1,561 @@
+{
+  "meta": {
+    "pais": "MLA",
+    "actualizado": "2026-12-22",
+    "nota": "Tarifas oficiales de Mercado Libre Argentina copiadas de sus páginas de ayuda. Si Mercado Libre las cambia, se edita este archivo (con fecha y fuente) y se vuelven a correr las pruebas. Ninguna calculadora debe traer valores propios del vendedor.",
+    "fuentes": [
+      {
+        "nombre": "Costos de envío para MercadoLíderes, con reputación verde o sin reputación",
+        "fecha": "2026-12-22"
+      },
+      {
+        "nombre": "¿Cuál es el costo por unidad vendida para Envíos Full, correo, colecta y puntos de despacho?",
+        "fecha": "2026-12-22"
+      },
+      {
+        "nombre": "Costos por vender un producto y opciones de cuotas (ayuda 870)",
+        "fecha": "2026-12-22"
+      },
+      {
+        "nombre": "Medidas y peso máximos permitidos para enviar paquetes",
+        "fecha": "2026-12-22"
+      },
+      {
+        "nombre": "Cómo calculamos cuánto recibís por venta",
+        "fecha": "2026-12-22"
+      },
+      {
+        "nombre": "Almacenamiento en Full (ayuda 24253)",
+        "fecha": "2026-11-05"
+      }
+    ]
+  },
+  "umbral_envio_gratis": 33000,
+  "envio_gratis": {
+    "nota": "Costo del envío gratis a cargo del vendedor, con los descuentos YA aplicados para reputación verde, MercadoLíder, Tienda Oficial o sin reputación: 30 % por debajo de $33.000 y 50 % desde $33.000. Por debajo de $33.000 el envío gratis es opcional. Cada fila: [tope de peso en kg (null = más de 180 kg), precio menor a $33.000, de $33.000 a $49.999, desde $50.000]. Se toma el mayor entre el peso físico y el volumétrico (largo x ancho x alto / 4.000). Kits: un solo costo por kit.",
+    "descuentos": {
+      "sin": [
+        0.3,
+        0.5
+      ],
+      "verde": [
+        0.3,
+        0.5
+      ],
+      "amarilla": [
+        0.2,
+        0.4
+      ],
+      "naranja": [
+        0,
+        0
+      ]
+    },
+    "tabla": [
+      [
+        0.3,
+        8666,
+        6190,
+        6790
+      ],
+      [
+        0.5,
+        9506,
+        6790,
+        7290
+      ],
+      [
+        1,
+        10906,
+        7790,
+        8290
+      ],
+      [
+        1.5,
+        11186,
+        7990,
+        8590
+      ],
+      [
+        2,
+        11606,
+        8290,
+        8790
+      ],
+      [
+        3,
+        12446,
+        8890,
+        9590
+      ],
+      [
+        4,
+        13706,
+        9790,
+        10890
+      ],
+      [
+        5,
+        15106,
+        10790,
+        11890
+      ],
+      [
+        8,
+        16506,
+        11790,
+        13090
+      ],
+      [
+        10,
+        17906,
+        12790,
+        14190
+      ],
+      [
+        13,
+        19306,
+        13790,
+        15190
+      ],
+      [
+        15,
+        20706,
+        14790,
+        16290
+      ],
+      [
+        20,
+        24626,
+        17590,
+        19390
+      ],
+      [
+        25,
+        29246,
+        20890,
+        23390
+      ],
+      [
+        30,
+        40026,
+        28590,
+        32090
+      ],
+      [
+        40,
+        45626,
+        32590,
+        36990
+      ],
+      [
+        50,
+        48146,
+        34390,
+        39090
+      ],
+      [
+        60,
+        53326,
+        38090,
+        43590
+      ],
+      [
+        70,
+        55426,
+        39590,
+        45490
+      ],
+      [
+        80,
+        64106,
+        45790,
+        52690
+      ],
+      [
+        90,
+        78946,
+        56390,
+        65190
+      ],
+      [
+        100,
+        90986,
+        64990,
+        75090
+      ],
+      [
+        120,
+        99246,
+        70890,
+        81990
+      ],
+      [
+        140,
+        111706,
+        79790,
+        92290
+      ],
+      [
+        160,
+        124166,
+        88690,
+        102690
+      ],
+      [
+        180,
+        136486,
+        97490,
+        112990
+      ],
+      [
+        null,
+        148946,
+        106390,
+        123290
+      ]
+    ]
+  },
+  "costo_fijo": {
+    "nota": "Costo por unidad vendida, solo en publicaciones de menos de $33.000. En Envíos Full, correo, colecta y puntos de despacho depende del precio y del peso (el mayor entre físico y volumétrico). Cada fila: [tope de peso en kg (null = más de 180 kg), hasta $14.999, de $15.000 a $23.999, de $24.000 a $32.999]. En Flex depende solo del precio. Kits: un solo costo por kit.",
+    "tramos_precio": [
+      15000,
+      24000
+    ],
+    "me": [
+      [
+        0.3,
+        1330,
+        2740,
+        3320
+      ],
+      [
+        0.5,
+        1370,
+        2760,
+        3340
+      ],
+      [
+        1,
+        1390,
+        2780,
+        3360
+      ],
+      [
+        1.5,
+        1410,
+        2800,
+        3380
+      ],
+      [
+        2,
+        1430,
+        2820,
+        3400
+      ],
+      [
+        3,
+        1450,
+        2860,
+        3470
+      ],
+      [
+        4,
+        1470,
+        2910,
+        3520
+      ],
+      [
+        5,
+        1500,
+        3040,
+        3670
+      ],
+      [
+        8,
+        1520,
+        3130,
+        3760
+      ],
+      [
+        10,
+        1560,
+        3180,
+        3910
+      ],
+      [
+        13,
+        1590,
+        3220,
+        4020
+      ],
+      [
+        15,
+        1620,
+        3280,
+        4060
+      ],
+      [
+        20,
+        1640,
+        3320,
+        4100
+      ],
+      [
+        25,
+        1660,
+        3380,
+        4170
+      ],
+      [
+        30,
+        1680,
+        3410,
+        4210
+      ],
+      [
+        40,
+        1700,
+        3440,
+        4250
+      ],
+      [
+        50,
+        1720,
+        3460,
+        4300
+      ],
+      [
+        60,
+        1740,
+        3480,
+        4320
+      ],
+      [
+        70,
+        1760,
+        3510,
+        4350
+      ],
+      [
+        80,
+        1780,
+        3530,
+        4370
+      ],
+      [
+        90,
+        1800,
+        3560,
+        4400
+      ],
+      [
+        100,
+        1820,
+        3580,
+        4420
+      ],
+      [
+        120,
+        1840,
+        3600,
+        4450
+      ],
+      [
+        140,
+        1860,
+        3620,
+        4470
+      ],
+      [
+        160,
+        1880,
+        3650,
+        4500
+      ],
+      [
+        180,
+        1900,
+        3680,
+        4520
+      ],
+      [
+        null,
+        1920,
+        3700,
+        4550
+      ]
+    ],
+    "flex": [
+      1330,
+      2740,
+      3320
+    ]
+  },
+  "cuotas": {
+    "nota": "Costo para el vendedor, como porcentaje del precio. Interés bajo: 5 % de 3 a 12 cuotas. Cuotas al mismo precio que publicaste: 3 cuotas 8,50 %, 6 cuotas 12,90 %, 9 cuotas 17,30 %, 12 cuotas 20,80 %. El 5/11/2026 el simulador mostraba 6,5 % para 3 cuotas; la ayuda del 22/12/2026 dice 8,50 %: se usa la más reciente.",
+    "opciones": [
+      [
+        "unico",
+        "Pago único",
+        0
+      ],
+      [
+        "bajo",
+        "Interés bajo",
+        5
+      ],
+      [
+        "c3",
+        "3 cuotas",
+        8.5
+      ],
+      [
+        "c6",
+        "6 cuotas",
+        12.9
+      ],
+      [
+        "c9",
+        "9 cuotas",
+        17.3
+      ],
+      [
+        "c12",
+        "12 cuotas",
+        20.8
+      ]
+    ]
+  },
+  "cargo_por_vender": {
+    "nota": "Varía por categoría (y puede variar con el impuesto de Ingresos Brutos de la provincia). Rango publicado: entre 10,40 % y 17,75 %; con cuotas, entre 11,62 % y 17,75 %. NUNCA se carga un valor por defecto: el seller lo toma del detalle de una venta ('Cargo por vender (14,35 %)') o de la ayuda de su categoría. Se calcula sobre el precio de venta ya descontado el cupón del vendedor.",
+    "rango": [
+      10.4,
+      17.75
+    ],
+    "ejemplos_ayuda_2026_12_22": {
+      "Colchones y Sommiers": 14.0
+    },
+    "nota_precio_alto": "En algunas categorías, desde el 17/12/2026 las publicaciones con precio superior a $2.500.000 pagan un cargo menor (por ejemplo, Colchones y Sommiers pasa de 14,00 % a 11,90 %)."
+  },
+  "full": {
+    "nota": "Almacenamiento: por unidad y por día, con IVA. Se factura aparte de la venta. Desde los 4 meses en el depósito hay cargos por stock antiguo (no incluidos). La colecta a Full por unidad la carga el seller.",
+    "almacenamiento_dia": {
+      "peq": 0.75,
+      "med": 2.4,
+      "gra": 20,
+      "ext": 65
+    },
+    "meses_stock_antiguo": 4
+  },
+  "limites": {
+    "nota": "Máximos permitidos por logística. Colecta, centros de envío y Full: 30 kg de peso físico, 260 cm de suma de lados. Peso volumétrico hasta 86 kg en Colecta y centros de envío. Lado más largo: 150 cm en Colecta; 120 cm en centros de envío y Full. Flex no tiene estos límites en esa tabla.",
+    "peso_fisico_kg": 30,
+    "volumetrico_kg": 86,
+    "suma_lados_cm": 260,
+    "lado_colecta_cm": 150,
+    "lado_full_cm": 120
+  },
+  "impuestos": {
+    "iva": 0.21,
+    "creditos_debitos": {
+      "nota": "0,6 % cuando se acredita el cobro (sobre lo que paga el comprador) y 0,6 % cuando se retira o transfiere el dinero. Aplica a personas jurídicas; una parte puede computarse.",
+      "al_acreditar": 0.006,
+      "al_retirar": 0.006
+    },
+    "no_se_descuenta_en_la_venta": "Mercado Libre no descuenta en el detalle de la venta: percepciones de IVA e Ingresos Brutos (se suman en la factura mensual), publicidad, costos de Full ni el cargo de 'Mi página'."
+  },
+  "full_super": {
+    "nota": "Tienda de supermercado Full Súper: costo por unidad vendida distinto y menor, nunca más del 25 % del precio. TODAVÍA NO SE USA EN LA PLANTILLA: falta confirmar quién puede entrar y cómo se factura. Cada fila: [tope de peso en kg (null = más de 8 kg), hasta $3.499, $3.500 a $4.999, $5.000 a $7.999, $8.000 a $14.999, $15.000 a $32.999].",
+    "esenciales": [
+      [
+        1,
+        120,
+        240,
+        330,
+        550,
+        880
+      ],
+      [
+        2,
+        150,
+        270,
+        385,
+        605,
+        1100
+      ],
+      [
+        5,
+        245,
+        330,
+        440,
+        660,
+        1210
+      ],
+      [
+        8,
+        365,
+        390,
+        520,
+        805,
+        1440
+      ],
+      [
+        null,
+        450,
+        565,
+        750,
+        1200,
+        2100
+      ]
+    ],
+    "resto": [
+      [
+        1,
+        280,
+        410,
+        575,
+        980,
+        1495
+      ],
+      [
+        2,
+        350,
+        480,
+        720,
+        990,
+        1725
+      ],
+      [
+        5,
+        465,
+        715,
+        940,
+        1100,
+        2100
+      ],
+      [
+        8,
+        580,
+        910,
+        1105,
+        1315,
+        2500
+      ],
+      [
+        null,
+        990,
+        1275,
+        1330,
+        1575,
+        2925
+      ]
+    ]
+  },
+  "pendientes": [
+    "Cómo se factura el IVA de los cargos (incluido o aparte): se asumió incluido (confirmado por el usuario).",
+    "Impuestos por provincia: percepciones y retenciones de Ingresos Brutos, 'falta de alta' (por ejemplo 1,5 %), SIRTAC: ver el curso 'Qué saber sobre impuestos vendiendo en Mercado Libre'.",
+    "Full Súper: condiciones y cómo se factura.",
+    "Cargo por vender por categoría: tomar de la ayuda de cada categoría o del detalle de una venta."
+  ]
+}

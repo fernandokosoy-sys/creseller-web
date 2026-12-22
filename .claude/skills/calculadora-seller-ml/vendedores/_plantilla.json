@@ -1,0 +1,18 @@
+{
+  "nombre": "NOMBRE",
+  "nombre_visible": "Nombre visible en la cabecera",
+  "titulo": "NOMBRE",
+  "archivo": "NOMBRE",
+  "tema": "neutro",
+  "fuente_link": "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&display=swap",
+  "icono_svg": "",
+  "rubro": "",
+  "logistica": "me",
+  "reputacion": "verde",
+  "condicion": "ri",
+  "creditos_debitos": true,
+  "comision": null,
+  "comision_hint": "Depende de la categoría. Lo ves en el detalle de cada venta, como \"Cargo por vender (14,35 %)\".",
+  "datos_a_confirmar_extra": [],
+  "notas_internas": "Qué se sabe del seller y qué falta pedirle."
+}
