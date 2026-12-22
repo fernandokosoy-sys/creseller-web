@@ -83,5 +83,6 @@ Páginas de referencia:
 
 - Pasar calculadoras anteriores al motor nuevo (créditos y débitos en dos tramos, cupón, tabla de envío completa).
 - Full Súper (datos cargados en `tarifas.json`, todavía sin usar en la pantalla).
-- Impuestos por provincia y percepciones: relevar el curso de impuestos de Mercado Libre.
+- Impuestos por provincia y percepciones: ya están transcriptos en `datos/impuestos.json` (curso de Mercado Libre del 22/12/2026), pero la pantalla todavía no los usa. Falta decidir cómo pedirlos al seller (provincia de venta, padrón, inscripción) y mostrarlos como pagos a cuenta, no como costo.
+- Créditos y débitos: confirmar la relación entre la fila de retiros en efectivo (1,2 %) y el 0,6 % verificado al retirar con ventas reales; hoy la calculadora lo cuenta todo como costo, aunque una parte es computable como pago a cuenta.
 - Costo de las cuotas: el simulador del 05/11/2026 mostraba 6,5 % para 3 cuotas y la ayuda del 22/12/2026 dice 8,50 %. Se usa el más reciente; confirmar con el simulador.

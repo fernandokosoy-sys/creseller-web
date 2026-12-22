@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "fuente": "Curso de Mercado Libre 'Qué saber sobre impuestos vendiendo en Mercado Libre' (13 contenidos), leído el 22/12/2026 desde una cuenta de vendedor.",
+    "advertencias": [
+      "Las tablas del curso son imágenes; se transcribieron a mano. Verificar contra Información fiscal > Cálculos fiscales de cada CUIT.",
+      "SIRCIP rige desde el 01/12/2026 para percepciones de IIBB en las provincias adheridas; el curso no dice cuáles.",
+      "La tabla de percepción general de consumidores finales difiere de la de Responsable Inscripto en Corrientes (mínimo $93.500 en vez de $80.000), Misiones (mínimo percepción $14.000 en vez de $10.000) y suma San Juan.",
+      "El curso no dice la base de la percepción general de IVA, de SIRCIP ni de 'falta de alta', ni qué dispara 'falta de alta'.",
+      "Las alícuotas por padrón dependen de cada CUIT. Es información del curso: el criterio impositivo final es del contador."
+    ]
+  },
+
+  "ri": {
+    "nota": "Responsable Inscripto. Las retenciones y percepciones son pagos adelantados que se usan en la declaración jurada mensual; no son un costo en sí. Las retenciones se descuentan en cada venta sobre el total del cobro; las percepciones llegan en la factura mensual.",
+    "retenciones_de_iva_y_otras_nacionales": "Eliminadas desde el 01/09/2024.",
+    "percepcion_iva_especial": { "sin_incumplimientos": 1, "con_incumplimientos": "3 a 8", "base": "precio de venta, todos los productos", "cuando": "factura mensual" },
+    "percepcion_iva_general": { "fuera_de_padrones": 3, "al_50_en_promocion_y_exentos": 1.5, "exento_agente_o_con_certificado": 0 },
+    "retencion_iibb_sirtac": { "rango": [0, 5], "nota": "Según padrón COMARB, una sola retención por operación. Provincias adheridas: Buenos Aires, Catamarca, Chaco, Chubut, Córdoba, Entre Ríos, Formosa, Jujuy, La Pampa, La Rioja, Mendoza, Misiones, Neuquén, Río Negro, Salta, San Juan, San Luis, Santa Cruz, Santiago del Estero y Tierra del Fuego." },
+    "retencion_iibb_fuera_de_sirtac": {
+      "nota": "Alícuotas por situación del vendedor en la provincia: [local, convenio multilateral, no inscripto]. 'padron' = alícuota diferencial del padrón.",
+      "CABA": { "resolucion": "RG 148/2026", "valores": [2.5, 2.5, 2.5], "nota": "o padrón de alícuotas diferenciales" },
+      "Corrientes": { "resolucion": "RG 310/2026", "valores": [2, 2, 2.5] },
+      "Santa Fe": { "resolucion": "RG 37/2025", "valores": ["padron", "padron", 5] },
+      "Tucumán": { "resolucion": "RG 90/2022", "valores": ["padron", "padron", 5], "nota": "En convenio, sobre el 10 % de la base imponible." }
+    },
+    "percepcion_iibb_general": {
+      "nota": "Sobre los cargos facturados por Mercado Libre en el mes. Columnas: [simplificado, local, convenio, no inscripto, falta de alta]; mínimos: base imponible facturada en el mes y percepción mínima.",
+      "Buenos Aires": { "valores": ["padron", "padron", "padron", 8, null], "min_base_sin_iva": 3500, "nota": "Inscripto fuera del padrón: 6 %." },
+      "CABA": { "valores": ["padron", "padron", "padron", 6, null], "min_base_sin_iva": 3000, "nota": "Inscripto fuera del padrón: 6 %." },
+      "Catamarca": { "valores": [2.5, 2.5, 2.5, 2.5, null], "nota": "Sin inscripción y con domicilio en Catamarca, alícuota general." },
+      "Corrientes": { "valores": [1.5, 1.5, 0.75, 2.25, null], "min_base_sin_iva": 80000 },
+      "Entre Ríos": { "valores": [null, "padron", "padron", 6, null], "min_base_sin_iva": 3000, "nota": "Inscripto fuera del padrón: 6 %. Monotributistas: el mínimo con IVA incluido." },
+      "Jujuy": { "valores": [null, "padron", "padron", 6, null], "nota": "Inscripto fuera del padrón: 6 %. Sin inscripción y con domicilio en Jujuy, alícuota general." },
+      "Misiones": { "valores": [3.31, 3.31, 3.31, 3.31, null], "min_percepcion": 10000 },
+      "Neuquén": { "valores": [null, 2, 1, 4, null], "min_base_sin_iva": 8000 },
+      "San Luis": { "valores": [2, 2, 2, 4, null], "min_base_sin_iva": 100000 },
+      "Tucumán": { "valores": ["padron", "padron", "padron", 7, null], "min_percepcion": 200, "nota": "Vale para inscriptos." },
+      "SIRCIP": { "valores": ["padron", "padron", "padron", 2, 1], "desde": "2026-12-01", "nota": "'Falta de alta' 1 %: el curso no explica qué la dispara." }
+    },
+    "percepcion_iibb_salta": {
+      "nota": "Sobre cargos de Mercado Envíos, alícuota 3,6 %.",
+      "simplificado": "exento",
+      "local": "100 % de los envíos del período",
+      "convenio_con_direccion_fiscal_en_salta": "50 % de los envíos del período",
+      "convenio_sin_direccion_fiscal_en_salta": "100 % de los envíos x coeficiente CM05"
+    },
+    "percepcion_iibb_especial": {
+      "nota": "Sobre lo vendido en el período según el domicilio del comprador. [local, convenio, no inscripto]; habitualidad: ventas y monto por mes.",
+      "CABA": { "resolucion": "RG 939/2013, RG 421/2016", "valores": [3, 3, 4], "habitualidad": [10, 10000] },
+      "Tucumán": { "resolucion": "RG 174/2010", "valores": [5, 2.5, 6], "habitualidad": [10, 20000] }
+    },
+    "tucuman_cargos_de_ml": "Percepción sobre todos los cargos de ML y Mercado Envíos: base x coeficiente x alícuota (o base x alícuota sin coeficiente). Fuera de ambos padrones 7 %. Sin efecto si da menos de $200 o si figurás exento."
+  },
+
+  "creditos_y_debitos": {
+    "nota": "Impuesto a los créditos y débitos para personas jurídicas. Las personas humanas no lo pagan en Mercado Libre.",
+    "ventas_cobros_y_transacciones_con_terceros": 0.6,
+    "retiros_en_efectivo": { "grande_o_mediana": 1.2, "micro_o_pequena": 0 },
+    "depositos_en_efectivo": { "grande_o_mediana": 0.6, "micro_o_pequena": 0 },
+    "entre_cuentas_propias": 0,
+    "computable_como_pago_a_cuenta": { "micro_o_pequena": 1, "mediana_industrial_tramo_1": 0.6, "grande_o_mediana": 0.33 },
+    "pendiente": "El curso no aclara el momento exacto del descuento. Con ventas reales se verificó 0,6 % sobre el precio al acreditar y 0,6 % al retirar: queda por confirmar cómo se relaciona con la fila de retiros en efectivo."
+  },
+
+  "monotributo": {
+    "percepcion_iva": { "alicuota": 7, "se_activa_con": "producto de más de $716.840,77 o más de $126.610.838,75 facturados en 12 meses (montos de agosto 2026)", "minimo_a_percibir": 2000 },
+    "retencion_iibb_sirtac": { "rango": [0, 5] },
+    "nota": "Mismas tablas de retención y percepción de IIBB que el Responsable Inscripto."
+  },
+
+  "consumidor_final": {
+    "percepcion_iva": { "alicuota": 8, "un_mes": "10 o más productos y al menos $750.000 en el mes", "cuatrimestre": "4 o más productos por mes y al menos $750.000 en los cuatro meses" },
+    "retencion_iibb_sirtac_sin_inscripcion": "3 % por venta desde 10 ventas mensuales; el monto de facturación figura como '$ 7500.000' en el curso (error de tipeo, confirmar).",
+    "retencion_iibb_fuera_de_sirtac": {
+      "CABA": { "alicuota": 2.5, "cobros_por_mes": 25, "monto": 100000 },
+      "Corrientes": { "alicuota": 2.5, "cobros_por_mes": 10, "monto": 93500 },
+      "Santa Fe": { "alicuota": 5, "cobros_por_mes": 3, "monto": 30000 },
+      "Tucumán": { "alicuota": 5, "cobros_por_mes": 1, "monto": 0 }
+    }
+  },
+
+  "ejemplo_venta_100000": {
+    "nota": "Cálculo propio, no del curso: RI pyme sin incumplimientos, inscripto local en CABA, comprador de CABA, sin alícuota diferencial.",
+    "retencion_iibb_2_5": 2500,
+    "creditos_y_debitos_0_6": 600,
+    "percepcion_iva_1_en_factura": 1000,
+    "percepcion_iibb_especial_3_en_factura": 3000,
+    "total_adelantado": 7100
+  }
+}
