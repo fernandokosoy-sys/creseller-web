@@ -55,11 +55,17 @@ const sel = (cond) => cond ? 'selected' : '';
 const tam = { peq: 'Pequeño', med: 'Mediano', gra: 'Grande', ext: 'Extragrande' };
 const fullOpc = Object.keys(tam).map(k => `              <option value="${k}">${tam[k]} (${money(full[k]).replace('.', ',')} por día)</option>`).join('\n');
 
+const rubros = v.rubros || [];
+const rubroOpc = '<option value="">' + (rubros.length ? 'Elegí un rubro, o cargá el cargo abajo' : '') + '</option>' +
+  rubros.map(r => '<option value="' + String(r.comision).replace('.', ',') + '">' + esc(r.nombre) + ' (' + pct(r.comision) + ')</option>').join('');
+
 const reemplazos = {
   TITULO: 'Calculadora ' + (v.titulo || v.nombre),
   FONT_LINK: v.fuente_link || 'https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&display=swap',
   ICONO_SVG: v.icono_svg || '',
   VENDEDOR: esc(v.nombre_visible || v.nombre),
+  RUBRO_OCULTO: rubros.length ? '' : 'hidden',
+  RUBRO_OPCIONES: rubroOpc,
   COMISION_PLACEHOLDER: v.comision ? '' : 'ej. 14,35',
   COMISION_VALOR: v.comision ? String(v.comision).replace('.', ',') : '',
   COMISION_HINT: v.comision_hint || 'Depende de la categoría. Lo ves en el detalle de cada venta, como "Cargo por vender (14,35 %)".',

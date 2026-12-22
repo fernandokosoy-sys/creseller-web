@@ -120,6 +120,14 @@ const near = (n, a, b, tol = 1.5) => (Math.abs(a - b) <= tol ? ok : bad).push(`$
   await p.selectOption('#logistica', 'flex'); await p.fill('#largo', '300');
   (!(/Con estas medidas/.test(await res())) ? ok : bad).push('11g Flex no tiene esos límites: sin aviso');
   await p.selectOption('#logistica', 'me'); await p.fill('#largo', ''); await p.fill('#ancho', ''); await p.fill('#alto', ''); await p.fill('#peso', '0,1');
+  // selector de rubro (solo si el seller trae rubros): carga el cargo por vender
+  if (await p.isVisible('#rubroBox')) {
+    await p.fill('#comision', '');
+    await p.selectOption('#rubro', { index: 1 });
+    ((await p.inputValue('#comision')) !== '' ? ok : bad).push('12 elegir un rubro carga su cargo por vender');
+  } else {
+    (!(await p.isVisible('#rubroBox')) ? ok : bad).push('12 sin rubros configurados, el selector queda oculto');
+  }
   await p.screenshot({ path: process.argv[3] + '/captura_escritorio.png', fullPage: true });
   await p.setViewportSize({ width: 390, height: 800 });
   const sw = await p.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
