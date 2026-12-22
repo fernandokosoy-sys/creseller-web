@@ -120,6 +120,23 @@ const near = (n, a, b, tol = 1.5) => (Math.abs(a - b) <= tol ? ok : bad).push(`$
   await p.selectOption('#logistica', 'flex'); await p.fill('#largo', '300');
   (!(/Con estas medidas/.test(await res())) ? ok : bad).push('11g Flex no tiene esos límites: sin aviso');
   await p.selectOption('#logistica', 'me'); await p.fill('#largo', ''); await p.fill('#ancho', ''); await p.fill('#alto', ''); await p.fill('#peso', '0,1');
+  // guardar cálculos, descargar y recordar los datos fijos
+  await p.fill('#producto', 'Producto de prueba'); await p.fill('#costo', '10000'); await p.fill('#comision', '14,5'); await p.fill('#valor', '60000');
+  await p.fill('#iibb', '3,5'); await p.fill('#ads', '4');
+  (await p.isHidden('#histSec') ? ok : bad).push('13a sin cálculos guardados, la lista está oculta');
+  await p.click('#guardarBtn');
+  (await p.isVisible('#histSec') && (await p.locator('#histBody tr').count()) === 1 ? ok : bad).push('13b guardar agrega una fila a Mis cálculos');
+  (/Producto de prueba/.test(await p.textContent('#histBody')) ? ok : bad).push('13c la fila muestra el nombre del producto');
+  const archivo = await p.evaluate(() => window.__csv());
+  (archivo.charCodeAt(0) === 0xFEFF && /Te queda/.test(archivo) && /Producto de prueba/.test(archivo) && archivo.split('\r\n').length === 2 ? ok : bad).push('13d el archivo de Excel trae la cabecera y la fila guardada');
+  await p.reload({ waitUntil: 'load' });
+  ((await p.inputValue('#iibb')) === '3,5' && (await p.inputValue('#ads')) === '4' ? ok : bad).push('13e al volver, recuerda los datos fijos (Ingresos Brutos y publicidad)');
+  ((await p.inputValue('#costo')) === '' && (await p.inputValue('#valor')) === '' ? ok : bad).push('13f no recuerda lo propio de cada producto (costo y precio)');
+  (await p.isVisible('#histSec') && (await p.locator('#histBody tr').count()) === 1 ? ok : bad).push('13g al volver, la lista sigue guardada');
+  p.once('dialog', d => d.accept());
+  await p.click('#borrarTodo');
+  (await p.isHidden('#histSec') ? ok : bad).push('13h borrar la lista la vacía');
+  await p.fill('#iibb', ''); await p.fill('#ads', '');
   // selector de rubro (solo si el seller trae rubros): carga el cargo por vender
   if (await p.isVisible('#rubroBox')) {
     await p.fill('#comision', '');

@@ -65,6 +65,12 @@ td small.d{display:block;font-size:12px;line-height:1.3;margin-top:1px}
 .note.bad{background:var(--bad-bg);color:var(--bad)}
 .note.info{background:var(--soft);color:var(--muted)}
 .sec{margin-top:22px}
+.acciones{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.btn{font:inherit;font-size:14px;font-weight:600;padding:9px 14px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink,#fff);cursor:pointer}
+.btn.sec2{background:transparent;color:var(--accent)}
+.btn:disabled{opacity:.5;cursor:default}
+.x{font:inherit;border:0;background:transparent;color:inherit;cursor:pointer;opacity:.6;font-size:16px;line-height:1}
+#histSec .scroll{margin-top:10px}
 .foot{margin-top:24px;font-size:13px;color:var(--muted)}
 .foot h2{color:var(--ink);margin-top:6px}
 .foot ul{padding-left:18px;margin:6px 0 14px}
@@ -78,7 +84,7 @@ td small.d{display:block;font-size:12px;line-height:1.3;margin-top:1px}
     <div>
       <p class="eyebrow">Preparado por Creseller para {{VENDEDOR}}</p>
       <h1>Calculadora de rentabilidad</h1>
-      <p class="lede">Cargá el costo de tu producto y te muestra cuánto se lleva Mercado Libre, cuánto el fisco y cuánto te queda, por Mercado Envíos, Flex o Full. Los cálculos se hacen en tu navegador y no se guarda ningún dato.</p>
+      <p class="lede">Cargá el costo de tu producto y te muestra cuánto se lleva Mercado Libre, cuánto el fisco y cuánto te queda, por Mercado Envíos, Flex o Full. Los cálculos se hacen en tu navegador: no se envía nada a ningún servidor. Lo que guardes queda en este navegador y podés bajarlo a Excel.</p>
     </div>
   </header>
 
@@ -86,6 +92,8 @@ td small.d{display:block;font-size:12px;line-height:1.3;margin-top:1px}
     <form id="f" class="panel" autocomplete="off">
       <fieldset>
         <h2>Tu producto</h2>
+        <label for="producto">Nombre o código del producto (opcional)</label>
+        <input type="text" id="producto" placeholder="Para reconocerlo en tu lista">
         <label for="costo">Costo del producto ($)</label>
         <input type="text" id="costo" inputmode="decimal" placeholder="Lo que te cuesta cada unidad">
         <div class="seg" role="radiogroup" aria-label="El costo incluye IVA o no">
@@ -221,8 +229,19 @@ td small.d{display:block;font-size:12px;line-height:1.3;margin-top:1px}
       </details>
     </form>
 
-    <aside class="panel result" id="resultado" aria-live="polite"><div id="resBody"></div></aside>
+    <aside class="panel result" id="resultado" aria-live="polite"><div id="resBody"></div><div class="acciones" id="guardarBox" hidden><button type="button" class="btn" id="guardarBtn">Guardar este cálculo</button></div></aside>
   </div>
+
+  <section id="histSec" class="foot" aria-labelledby="histH" hidden>
+    <h2 id="histH">Mis cálculos</h2>
+    <p class="hint2">Lo que guardes queda en este navegador, en esta computadora o celular. Para conservarlo o pasarlo a otro dispositivo, bajalo a Excel.</p>
+    <div class="scroll"><table><thead><tr><th>Fecha</th><th>Producto</th><th>Costo sin IVA</th><th>Precio</th><th>Cuotas</th><th>Te queda</th><th>Margen</th><th></th></tr></thead><tbody id="histBody"></tbody></table></div>
+    <div class="acciones">
+      <button type="button" class="btn" id="descargar">Descargar a Excel</button>
+      <button type="button" class="btn sec2" id="borrarTodo">Borrar la lista</button>
+      <button type="button" class="btn sec2" id="olvidar">Olvidar mis datos guardados</button>
+    </div>
+  </section>
 
   <section class="foot" aria-labelledby="glosH">
     <h2 id="glosH">Cómo leer los resultados</h2>
@@ -376,7 +395,9 @@ td small.d{display:block;font-size:12px;line-height:1.3;margin-top:1px}
     return modo === 'precio' ? calc(val, cfg, cuotaPct) : solve(modo, val, cfg, cuotaPct);
   }
 
+  var ultimo = null;
   function empty(msg){
+    ultimo = null; $('guardarBox').hidden = true;
     $('resBody').innerHTML = '<div class="empty"><h2>' + msg + '</h2>' +
       '<p>Cuando cargues los datos vas a ver:</p><ul>' +
       '<li>cuánto se lleva Mercado Libre por comisión, costo fijo, envío y Full;</li>' +
@@ -403,7 +424,7 @@ td small.d{display:block;font-size:12px;line-height:1.3;margin-top:1px}
 
     var selId = $('cuotas').value, rows = CUOTAS.map(function(c){ return { id:c[0], nombre:c[1], pct:c[2], r:resultFor(modo, val, cfg, c[2]) }; });
     var sel = rows.filter(function(x){ return x.id === selId; })[0];
-    if (!sel.r) { $('resBody').innerHTML = '<div class="note bad">Con estos costos no se llega a ese objetivo a ningún precio. Probá con un margen o una ganancia menor.</div>'; return; }
+    if (!sel.r) { ultimo = null; $('guardarBox').hidden = true; $('resBody').innerHTML = '<div class="note bad">Con estos costos no se llega a ese objetivo a ningún precio. Probá con un margen o una ganancia menor.</div>'; return; }
     var r = sel.r, neg = r.queda < 0;
 
     var imp = r.iibb + r.cd + r.otros;
@@ -496,17 +517,73 @@ td small.d{display:block;font-size:12px;line-height:1.3;margin-top:1px}
         }).join('') + '</tbody></table></div></div>';
     }
 
+    ultimo = { r:r, cfg:cfg, sel:sel };
     $('resBody').innerHTML =
       '<div class="big"><div><div class="k">Te queda por venta</div><div class="v ' + (neg ? 'neg' : 'pos') + '">' + money(r.queda) + '</div></div>' +
       '<div><div class="k">Precio de publicación</div><div class="v" style="font-size:clamp(22px,3.5vw,28px)">' + money(r.P) + '</div></div>' +
       '<div class="sub">' + pct(r.margenN, 1) + ' del ingreso neto · ' + pct(r.margenP, 1) + ' del precio de venta</div></div>' +
       '<div class="bar" role="img" aria-label="Distribución del ingreso neto">' + bar + '</div><ul class="legend">' + legend + '</ul>' + tbl + ivaNota + notas + cmp + grid;
+    $('guardarBox').hidden = false; $('guardarBtn').disabled = false; $('guardarBtn').textContent = 'Guardar este cálculo';
   }
+
+  /* ---- Guardar cálculos y recordar los datos fijos del seller (solo en este navegador) ---- */
+  var CLAVE = '{{CLAVE}}';
+  var mem = {};
+  function leerAlmacen(k){ try { var x = window.localStorage.getItem(CLAVE + '_' + k); return x ? JSON.parse(x) : null; } catch (e) { return mem[k] || null; } }
+  function escribirAlmacen(k, v){ try { window.localStorage.setItem(CLAVE + '_' + k, JSON.stringify(v)); } catch (e) { mem[k] = v; } }
+  function borrarAlmacen(k){ try { window.localStorage.removeItem(CLAVE + '_' + k); } catch (e) {} delete mem[k]; }
+  var FIJOS = ['logistica', 'rep', 'envioBajo', 'cond', 'iibb', 'ads', 'otros', 'cd', 'dineroMes', 'dias', 'paso', 'mensual', 'unidades', 'costoNeto', 'costoBruto'];
+  function guardarFijos(){
+    var d = {}; FIJOS.forEach(function(id){ var el = $(id); if (el) d[id] = (el.type === 'checkbox' || el.type === 'radio') ? el.checked : el.value; });
+    escribirAlmacen('datos', d);
+  }
+  function restaurarFijos(){
+    var d = leerAlmacen('datos'); if (!d) return;
+    FIJOS.forEach(function(id){ var el = $(id); if (!el || !(id in d)) return; if (el.type === 'checkbox' || el.type === 'radio') el.checked = !!d[id]; else el.value = d[id]; });
+  }
+  var lista = leerAlmacen('lista') || [];
+  function fecha(t){ var f = new Date(t); return f.toLocaleDateString('es-AR') + ' ' + f.toLocaleTimeString('es-AR', { hour:'2-digit', minute:'2-digit' }); }
+  function pintarLista(){
+    $('histSec').hidden = !lista.length;
+    $('histBody').innerHTML = lista.map(function(x, i){
+      return '<tr><td>' + fecha(x.t) + '</td><td>' + (x.producto ? x.producto.replace(/</g, '&lt;') : '<small>Sin nombre</small>') + '</td><td>' + money(x.costo) + '</td><td>' + money(x.precio) + '</td><td>' + x.cuotas + '</td><td><b>' + money(x.queda) + '</b></td><td>' + pct(x.margen, 1) + '</td><td><button type="button" class="x" data-borrar="' + i + '" aria-label="Quitar de la lista">×</button></td></tr>';
+    }).join('');
+  }
+  function guardarCalculo(){
+    if (!ultimo) return;
+    var r = ultimo.r, n = r.n;
+    lista.push({ t: Date.now(), producto: $('producto').value.trim(), costo: n.costo, precio: r.P, cuotas: ultimo.sel.nombre,
+      logistica: $('logistica').selectedOptions[0].textContent, comision: ultimo.cfg.comision, ingresoNeto: r.N,
+      mercadoLibre: n.comision + n.fijo + n.envio + n.cuotas + n.full + n.mens + n.flex, publicidad: n.ads,
+      impuestos: r.iibb + r.cd + r.otros, dinero: r.dinero, queda: r.queda, margen: r.margenN });
+    escribirAlmacen('lista', lista); pintarLista();
+    $('guardarBtn').textContent = 'Guardado en Mis cálculos'; $('guardarBtn').disabled = true;
+  }
+  function csv(){
+    var cab = ['Fecha', 'Producto', 'Costo sin IVA', 'Precio de publicación', 'Cuotas', 'Cómo se envía', 'Cargo por vender %', 'Ingreso neto', 'Mercado Libre y envío', 'Publicidad', 'Impuestos', 'Costo del dinero', 'Te queda', 'Margen sobre ingreso neto %'];
+    var f = function(v){ return String(Math.round(v * 100) / 100).replace('.', ','); };
+    var q = function(t){ return '"' + String(t == null ? '' : t).replace(/"/g, '""') + '"'; };
+    var filas = lista.map(function(x){ return [q(fecha(x.t)), q(x.producto), f(x.costo), f(x.precio), q(x.cuotas), q(x.logistica), f(x.comision), f(x.ingresoNeto), f(x.mercadoLibre), f(x.publicidad), f(x.impuestos), f(x.dinero), f(x.queda), f(x.margen * 100)].join(';'); });
+    return '\uFEFF' + [cab.map(q).join(';')].concat(filas).join('\r\n');
+  }
+  $('guardarBtn').addEventListener('click', guardarCalculo);
+  $('histBody').addEventListener('click', function(e){ var i = e.target.getAttribute && e.target.getAttribute('data-borrar'); if (i == null) return; lista.splice(+i, 1); escribirAlmacen('lista', lista); pintarLista(); });
+  $('descargar').addEventListener('click', function(){
+    var blob = new Blob([csv()], { type:'text/csv;charset=utf-8' }), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'mis-calculos.csv'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  });
+  $('borrarTodo').addEventListener('click', function(){ if (!window.confirm('¿Borrar toda la lista de cálculos guardados?')) return; lista = []; borrarAlmacen('lista'); pintarLista(); });
+  $('olvidar').addEventListener('click', function(){ if (!window.confirm('¿Olvidar los datos que guardó esta calculadora (impuestos, envío y reputación)?')) return; borrarAlmacen('datos'); });
+  $('f').addEventListener('change', guardarFijos);
+  $('f').addEventListener('input', guardarFijos);
+  restaurarFijos(); pintarLista();
 
   $('rubro').addEventListener('change', function(){ if (this.value) $('comision').value = this.value; });   // antes del render del formulario
   $('f').addEventListener('input', render);
   $('f').addEventListener('change', render);
   $('f').addEventListener('submit', function(e){ e.preventDefault(); });
+  window.__guardar = guardarCalculo; window.__csv = csv;
   window.__calc = { calc:calc, solve:solve, readCfg:readCfg, render:render };
   render();
 })();
